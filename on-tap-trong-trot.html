@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Trồng trọt - Trắc nghiệm</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#eef7ee;color:#1d2b1d;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0;color:#1b5e20;text-align:center}
+.sub{text-align:center;color:#4a634a;margin-bottom:16px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:14px}
+.btn{display:block;width:100%;padding:13px 16px;margin:8px 0;border:2px solid #2e7d32;background:#fff;color:#1b5e20;border-radius:10px;font-size:1rem;cursor:pointer;text-align:left}
+.btn:hover{background:#e8f5e9}
+.btn.primary{background:#2e7d32;color:#fff;text-align:center;font-weight:600}
+.btn.primary:hover{background:#1b5e20}
+.btn.small{display:inline-block;width:auto;margin:4px 6px 4px 0;text-align:center}
+.opt{display:block;width:100%;padding:12px 14px;margin:8px 0;border:2px solid #cfd8cf;background:#fafafa;border-radius:10px;font-size:1rem;cursor:pointer;text-align:left}
+.opt:hover:not(:disabled){border-color:#2e7d32;background:#f1f8f1}
+.opt.sel{border-color:#1565c0;background:#e3f2fd}
+.opt.ok{border-color:#2e7d32;background:#c8e6c9}
+.opt.bad{border-color:#c62828;background:#ffcdd2}
+.opt:disabled{cursor:default}
+.bar{height:8px;background:#d5e5d5;border-radius:5px;overflow:hidden;margin:6px 0 14px}
+.bar>div{height:100%;background:#2e7d32;transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#4a634a}
+.q{font-size:1.1rem;font-weight:600;margin:6px 0 10px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:600}
+.fb.ok{background:#e8f5e9;color:#1b5e20}.fb.bad{background:#ffebee;color:#b71c1c}
+.row{display:flex;gap:10px}.row .btn{margin:8px 0}
+.score{font-size:2.4rem;font-weight:700;text-align:center;color:#1b5e20}
+.rv{border-left:5px solid #c62828;padding:6px 12px;margin:10px 0;background:#fff7f7;border-radius:6px}
+.rv.good{border-color:#2e7d32;background:#f6fbf6}
+label.chk{display:block;margin:8px 0;cursor:pointer}
+select{padding:8px;font-size:1rem;border-radius:8px;border:2px solid #cfd8cf;max-width:100%}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.flow .box{padding:8px 10px;border:2px solid #2e7d32;border-radius:8px;background:#f1f8f1;font-weight:600}
+textarea{width:100%;min-height:110px;padding:10px;font-size:1rem;border:2px solid #cfd8cf;border-radius:8px;font-family:inherit}
+.hide{display:none}
+.tag{display:inline-block;background:#e8f5e9;color:#1b5e20;border-radius:6px;padding:2px 8px;font-size:.8rem;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌱 Ôn tập Trồng trọt</h1>
+  <div class="sub">Trắc nghiệm theo đề cương – chọn chế độ rồi bắt đầu nhé!</div>
+  <div id="app"></div>
+</div>
+<script>
+(function(){
+"use strict";
+// ===== DỮ LIỆU =====
+var MC=[
+["Mục đích chính của việc làm đất trồng cây là gì?",["Tăng nhiệt độ cho đất","Làm cho đất tơi xốp, thuận lợi cho cây sinh trưởng","Làm đất khô nhanh hơn","Tăng lượng phân bón trong đất"],1],
+["Đất trồng gồm mấy thành phần chính?",["1 thành phần","2 thành phần","3 thành phần","4 thành phần"],2],
+["Thành phần rắn của đất trồng có vai trò nào sau đây?",["Cung cấp chất dinh dưỡng cần thiết cho cây trồng","Cung cấp nước cho cây trồng","Cung cấp khí oxygen cho cây trồng","Cung cấp khí carbon dioxide cho cây trồng"],0],
+["Thành phần lỏng của đất có vai trò gì?",["Giúp cho cây trồng đứng vững","Hoà tan các chất dinh dưỡng giúp cây dễ hấp thụ","Cung cấp khí carbon dioxide cho cây trồng","Cung cấp chất dinh dưỡng cho cây trồng"],1],
+["Mục đích của việc lên luống là gì?",["Thuận tiện cho việc chăm sóc và thoát nước","Giữ ẩm cho đất","Làm đất cứng hơn","Giảm lượng ánh sáng cho cây"],0],
+["Khi làm đất trồng cây, việc làm nào giúp hạn chế cỏ dại?",["Tưới nhiều nước","Bón phân hóa học","Che phủ nylon","Cày, bừa vùi lấp cỏ dại"],3],
+["Hình thức gieo hạt thường được áp dụng đối với nhóm cây trồng nào sau đây?",["Cây công nghiệp","Cây ăn quả","Cây lương thực","Cây lấy gỗ"],2],
+["Khi trồng cây con, để giúp cây đứng vững cần phải:",["Bón phân cho cây ngay sau khi trồng","Vun gốc ngay sau khi trồng","Đào hố thật sâu","Trồng cây với mật độ thật dày"],1],
+["Khi nào cần tỉa cây?",["Cây trồng bị thừa nước","Cây mọc quá dày","Cây mọc quá thưa","Cây trồng bị thiếu nước"],1],
+["Khi nào cần dặm cây?",["Cây trồng bị thiếu ánh sáng","Cây mọc quá dày","Cây mọc quá thưa","Cây trồng bị thừa dinh dưỡng"],2],
+["Dặm cây nhằm mục đích gì?",["Giúp sâu, bệnh phát triển","Loại bỏ các cây trồng bị sâu, bệnh","Đảm bảo mật độ cây trồng trên đồng ruộng","Làm giảm chất lượng nông sản"],2],
+["Khi cây bị ngập úng, bộ phận nào của cây sẽ bị ảnh hưởng nhiều nhất?",["Lá cây","Thân cây","Rễ cây","Hoa và quả"],2],
+["Dấu hiệu dễ nhận biết nhất khi cây bị thiếu nước là gì?",["Lá cây bị vàng úa","Lá cây bị rụng","Lá cây bị héo","Lá cây bị đốm"],2],
+["Cần phải làm gì trước khi bón phân thúc cho cây trồng?",["Tưới nước","Vun xới đất","Làm cỏ dại","Phun thuốc trừ sâu"],2],
+["Trong các công việc dưới đây, công việc nào thuộc giai đoạn chăm sóc cây trồng?",["Gieo hạt","Bón thúc, tưới nước","Lựa chọn giống","Lên luống"],1],
+["Thu hoạch sản phẩm trồng trọt vào thời điểm nào sau đây là đúng nhất?",["Thu hoạch càng sớm càng tốt","Thu hoạch đúng thời điểm","Thu hoạch càng muộn càng tốt","Thu hoạch khi con người có nhu cầu sử dụng"],1],
+["Nên thu hoạch cây trồng vào thời gian nào?",["Thu hoạch vào ngày mưa","Thu hoạch lúc mát mẻ, không nắng gắt","Thu hoạch khi trời nắng gắt","Thu hoạch khi vừa mới phun thuốc"],1],
+["Khi thu hoạch cây lúa, hoa hồng, chúng ta nên áp dụng phương pháp thu hoạch nào?",["Nhổ","Cắt","Hái","Đào"],1],
+["Khi thu hoạch cây cam, chúng ta nên áp dụng phương pháp thu hoạch nào?",["Nhổ","Cắt","Hái","Đào"],2],
+["Máy gặt được sử dụng để thu hoạch sản phẩm nào sau đây?",["Cà phê","Chè","Lúa","Lạc"],2],
+["Con người thường thu hoạch khoai tây, khoai lang bằng phương pháp nào?",["Nhổ","Cắt","Hái","Đào"],3],
+["Trong trồng trọt, phương pháp nào sau đây thuộc nhân giống vô tính?",["Gieo hạt","Trồng cây con","Cấy mạ","Giâm cành"],3],
+["Trong hình thức nhân giống vô tính, cây con có thể được hình thành từ những bộ phận nào?",["Rễ, cành, lá, hoa","Lá, thân, cành, rễ","Thân, lá, hoa, quả","Thân, cành, quả, hạt"],1],
+["Nhân giống vô tính thường KHÔNG áp dụng cho đối tượng cây trồng nào sau đây?",["Cây ăn quả như xoài, bưởi","Cây hoa như hoa hồng, hoa lan","Cây lấy hạt như lúa, ngô, lạc (đậu phộng)","Cây lấy gỗ như cây keo, bạch đàn"],2],
+["Cây con tạo ra bằng phương pháp nhân giống vô tính có đặc điểm gì nổi bật?",["Mang đặc điểm giống cây mẹ","Có nhiều biến dị khác xa cây mẹ","Chậm ra quả","Chỉ sống được trong phòng thí nghiệm"],0],
+["Ưu điểm của phương pháp giâm cành là gì?",["Cây dễ bị sâu, bệnh","Không giữ nguyên được tính trạng tốt","Nhân giống cây trồng nhanh","Cây phát triển chậm"],2],
+["Bước đầu tiên của quy trình giâm cành là gì?",["Chọn cành giâm","Chăm sóc cành giâm","Cắt cành giâm","Cắm cành giâm"],0],
+["Cành giâm còn được gọi là gì?",["Lá","Hoa","Rễ","Hom"],3],
+["Phương pháp ghép là:",["Cắt đoạn bánh tẻ có đủ mắt, nhúng phần gốc vào dung dịch kích thích ra rễ, cắm xuống đất","Dùng bộ phận sinh dưỡng của cây ghép vào cây khác rồi bó lại","Chọn cây khỏe mạnh, lấy dao tách đoạn vỏ, dùng thuốc kích thích ra rễ và hỗn hợp đất bó vào đoạn vừa tách, bọc nylon và dùng dây buộc chặt","Gieo hạt vào đất"],1],
+["Phương pháp chiết cành là:",["Cắt cành đem trồng ngay","Gắn cành non vào gốc cây khác","Gieo hạt trong bầu đất","Khoanh vỏ cành, bó đất để cành ra rễ rồi cắt trồng"],3]
+];
+var TF=[
+["Gieo hạt đúng thời vụ giúp cây sinh trưởng và phát triển tốt.",true],
+["Chăm sóc cây trồng bao gồm các công việc như tưới nước, bón phân và làm cỏ.",true],
+["Sâu bệnh hại cây trồng chỉ xuất hiện khi thời tiết lạnh.",false],
+["Vệ sinh đồng ruộng là một biện pháp phòng trừ sâu bệnh cho cây trồng.",true],
+["Khi nhân giống vô tính, cần chọn cây mẹ khỏe mạnh, không bị sâu bệnh.",true],
+["Nhân giống vô tính được áp dụng cho tất cả các loại cây trồng.",false],
+["Chiết cành giúp cây con nhanh ra rễ và sớm cho thu hoạch hơn so với gieo hạt.",true],
+["Nhân giống vô tính giúp rút ngắn thời gian sinh trưởng của cây trồng.",true],
+["Yêu cầu khi thu hoạch sản phẩm trồng trọt là đúng lúc, nhanh, gọn, cẩn thận.",true],
+["Trong kĩ thuật giâm cành, việc cắt bớt phiến lá của cành giâm nhằm mục đích giúp cây tăng khả năng quang hợp.",false]
+];
+var STEPS=["Chọn cành giâm","Cắt cành giâm","Xử lí cành giâm","Cắm cành giâm","Chăm sóc cành giâm"];
+var CARE=["Tỉa cây","Tưới nước","Tiêu nước","Bón phân","Bắt sâu","Nhổ cỏ"];
+
+// ===== TIỆN ÍCH =====
+var app=document.getElementById("app");
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var L="ABCD";
+var S={items:[],i:0,ans:[],practice:true,mode:""};
+
+// ===== MÀN HÌNH CHÍNH =====
+function home(){
+  app.innerHTML='<div class="card">'+
+  '<b>Chọn phần ôn tập</b>'+
+  '<button class="btn" data-m="mc">📘 Trắc nghiệm nhiều lựa chọn (30 câu)</button>'+
+  '<button class="btn" data-m="tf">✅ Trắc nghiệm Đúng / Sai (10 câu)</button>'+
+  '<button class="btn" data-m="all">📝 Thi thử tổng hợp (40 câu)</button>'+
+  '<button class="btn" data-m="essay">✍️ Tự luận (giâm cành &amp; chăm sóc cây)</button>'+
+  '</div><div class="card"><b>Tuỳ chọn</b>'+
+  '<label class="chk"><input type="checkbox" id="shuf" checked> Xáo trộn thứ tự câu hỏi</label>'+
+  '<label class="chk"><input type="checkbox" id="prac" checked> Chế độ luyện tập (biết đúng/sai ngay sau mỗi câu)</label>'+
+  '<div style="font-size:.85rem;color:#666">Bỏ chọn “luyện tập” để làm như thi thật: nộp bài xong mới xem kết quả.</div></div>';
+  app.querySelectorAll("[data-m]").forEach(function(b){b.addEventListener("click",function(){start(b.getAttribute("data-m"))})});
+}
+
+function start(m){
+  var shuf=document.getElementById("shuf").checked;
+  S.practice=document.getElementById("prac").checked;
+  S.mode=m;
+  if(m==="essay"){essay();return}
+  var items=[];
+  if(m==="mc"||m==="all")MC.forEach(function(q,n){items.push({t:"mc",n:n+1,q:q[0],o:q[1],a:q[2]})});
+  if(m==="tf"||m==="all")TF.forEach(function(q,n){items.push({t:"tf",n:n+1,q:q[0],a:q[1]?0:1,o:["Đúng","Sai"]})});
+  if(shuf)items=shuffle(items);
+  S.items=items;S.i=0;S.ans=items.map(function(){return null});
+  show();
+}
+
+function show(){
+  var it=S.items[S.i],tot=S.items.length,a=S.ans[S.i],locked=S.practice&&a!==null;
+  var h='<div class="card"><div class="meta"><span>Câu '+(S.i+1)+' / '+tot+'</span><span>'+(it.t==="mc"?"Nhiều lựa chọn":"Đúng / Sai")+'</span></div>'+
+  '<div class="bar"><div style="width:'+((S.i+(a!==null?1:0))/tot*100)+'%"></div></div>'+
+  '<div class="q">'+esc(it.q)+'</div>';
+  it.o.forEach(function(t,k){
+    var c="opt";
+    if(locked){if(k===it.a)c+=" ok";else if(k===a)c+=" bad"}
+    else if(a===k)c+=" sel";
+    h+='<button class="'+c+'" data-k="'+k+'"'+(locked?" disabled":"")+'>'+(it.t==="mc"?'<b>'+L[k]+'.</b> ':'')+esc(t)+'</button>';
+  });
+  if(locked){
+    h+=a===it.a?'<div class="fb ok">✔ Chính xác!</div>':'<div class="fb bad">✘ Chưa đúng. Đáp án: '+(it.t==="mc"?L[it.a]+'. ':'')+esc(it.o[it.a])+'</div>';
+  }
+  h+='<div class="row"><button class="btn" id="prev"'+(S.i===0?" disabled":"")+'>← Trước</button>'+
+     '<button class="btn primary" id="next">'+(S.i===tot-1?'Nộp bài ✓':'Tiếp →')+'</button></div></div>';
+  app.innerHTML=h;
+  app.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){S.ans[S.i]=+b.getAttribute("data-k");show()})});
+  document.getElementById("prev").addEventListener("click",function(){if(S.i>0){S.i--;show()}});
+  document.getElementById("next").addEventListener("click",function(){
+    if(S.i<tot-1){S.i++;show()}
+    else{
+      var un=S.ans.filter(function(x){return x===null}).length;
+      if(un>0&&!confirm("Còn "+un+" câu chưa làm. Vẫn nộp bài?"))return;
+      result();
+    }
+  });
+}
+
+function result(){
+  var ok=0,bad=[];
+  S.items.forEach(function(it,n){if(S.ans[n]===it.a)ok++;else bad.push(n)});
+  var tot=S.items.length,pct=Math.round(ok/tot*100);
+  var msg=pct>=90?"Xuất sắc! 🎉":pct>=70?"Khá tốt, cố thêm chút nữa! 👍":pct>=50?"Tạm ổn, cần ôn lại các câu sai nhé 💪":"Cần ôn thêm, đừng nản nhé! 🌱";
+  var h='<div class="card"><div class="score">'+ok+' / '+tot+'</div><div style="text-align:center;font-weight:600">'+pct+'% – '+msg+'</div>'+
+  '<button class="btn primary" id="retryw"'+(bad.length?"":" disabled")+'>Làm lại các câu sai ('+bad.length+')</button>'+
+  '<button class="btn" id="again">Làm lại từ đầu</button><button class="btn" id="home">Về trang chọn phần</button></div>';
+  if(bad.length){
+    h+='<div class="card"><b>Các câu làm sai / bỏ trống</b>';
+    bad.forEach(function(n){
+      var it=S.items[n],a=S.ans[n];
+      h+='<div class="rv"><span class="tag">'+(it.t==="mc"?"Trắc nghiệm":"Đúng/Sai")+'</span>'+esc(it.q)+
+      '<br>Bạn chọn: <b>'+(a===null?"(bỏ trống)":esc(it.o[a]))+'</b><br>Đáp án đúng: <b style="color:#1b5e20">'+(it.t==="mc"?L[it.a]+'. ':'')+esc(it.o[it.a])+'</b></div>';
+    });
+    h+='</div>';
+  }
+  app.innerHTML=h;
+  document.getElementById("home").addEventListener("click",home);
+  document.getElementById("again").addEventListener("click",function(){S.items=shuffle(S.items);S.i=0;S.ans=S.items.map(function(){return null});show()});
+  var rw=document.getElementById("retryw");
+  rw.addEventListener("click",function(){
+    S.items=shuffle(bad.map(function(n){return S.items[n]}));S.i=0;S.ans=S.items.map(function(){return null});show();
+  });
+}
+
+// ===== TỰ LUẬN =====
+function essay(){
+  var mid=shuffle(STEPS.slice(1,4));
+  var h='<div class="card"><span class="tag">Tự luận</span><div class="q">Câu 1: Điền vào ô trống để hoàn thành quy trình giâm cành.</div>'+
+  '<div class="flow"><span class="box">'+STEPS[0]+'</span>→';
+  for(var k=0;k<3;k++){
+    h+='<select class="sl" data-k="'+k+'"><option value="">-- chọn --</option>'+mid.map(function(s){return'<option>'+s+'</option>'}).join("")+'</select>→';
+  }
+  h+='<span class="box">'+STEPS[4]+'</span></div>'+
+  '<button class="btn primary" id="chk1">Kiểm tra</button><div id="r1"></div></div>'+
+  '<div class="card"><span class="tag">Tự luận</span><div class="q">Câu 2: Em hãy vận dụng kiến thức về chăm sóc cây trồng để chăm sóc một loại cây trồng trong gia đình mình.</div>'+
+  '<textarea id="t2" placeholder="Viết câu trả lời của em (loại cây, các việc đã làm...)"></textarea>'+
+  '<button class="btn primary" id="chk2">Xem gợi ý đáp án</button><div id="r2"></div></div>'+
+  '<button class="btn" id="home">← Về trang chọn phần</button>';
+  app.innerHTML=h;
+  document.getElementById("home").addEventListener("click",home);
+  document.getElementById("chk1").addEventListener("click",function(){
+    var sel=app.querySelectorAll(".sl"),ok=0;
+    sel.forEach(function(s,k){
+      var right=s.value===STEPS[k+1];if(right)ok++;
+      s.style.borderColor=right?"#2e7d32":"#c62828";s.style.background=right?"#c8e6c9":"#ffcdd2";
+    });
+    document.getElementById("r1").innerHTML='<div class="fb '+(ok===3?'ok':'bad')+'">'+(ok===3?'✔ Chính xác!':'Đúng '+ok+'/3 ô. ')+
+    (ok===3?'':'Thứ tự đúng: '+STEPS.join(" → "))+'</div>';
+  });
+  document.getElementById("chk2").addEventListener("click",function(){
+    document.getElementById("r2").innerHTML='<div class="fb ok">Gợi ý các việc chăm sóc cần nêu: '+CARE.join(", ")+
+    '.<br><span style="font-weight:400">Hãy nêu rõ loại cây và làm khi nào / làm như thế nào cho từng việc.</span></div>';
+  });
+}
+home();
+})();
+</script>
+</body>
+</html>
